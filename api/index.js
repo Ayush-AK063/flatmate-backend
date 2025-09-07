@@ -18,6 +18,11 @@ connectDB();
 // Import the Express app (already sets up routes and middleware)
 const app = require("../app");
 
+// Add a root route handler to prevent 404 on the root URL
+app.get("/", (req, res) => {
+  res.status(200).json({ message: "Flatmate API is running" });
+});
+
 // Export the Express app as the serverless handler for Vercel
 module.exports = app;
 
